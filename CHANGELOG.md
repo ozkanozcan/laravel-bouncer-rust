@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
+[Semantic Versioning](https://semver.org/) (0.x releases may change the API between minor versions).
+
+## [0.1.0] - 2026-12-04
+
+First release: roles and abilities for Laravel Rust, the counterpart of `silber/bouncer`.
+
+### Added
+
+- Fluent API: `allow`, `disallow`, `forbid`, `unforbid` (and `_everyone`), `to`, `to_on`, `everything`, `to_manage`,
+  `to_own`, `assign`, `retract`, `sync`, `is`.
+- Model-scoped abilities (a kind, one record, or everything), forbids, ownership rules, wildcard abilities.
+- Multi-tenancy scopes, including relation-only scopes.
+- Cached clipboard with generation based invalidation and automatic refresh; framework cache adapter.
+- Gate: defined abilities, `before` and `after` callbacks, `run_before_policies` slot.
+- Ability constraints with the PHP package's storage format.
+- Automatic titles for abilities and roles.
+- Laravel integration: config section, provider, migration (four tables, configurable names), database store,
+  `bouncer:clean` command, `CanAbility`, `RequiresRole` and `ScopeBouncer` middleware, `where_is` query condition.
+- In-memory store for tests and tools.
