@@ -60,6 +60,8 @@ fn bouncer_from(config: &BouncerConfig) -> Bouncer {
 #[derive(Debug, Clone, Copy, Default)]
 pub struct BouncerServiceProvider;
 
+::laravel::db::migrations!(fn migrations = "database/migrations");
+
 impl ServiceProvider for BouncerServiceProvider {
     fn config(&self, config: &mut Config, env: &Env) {
         config.discover(env!("CARGO_CRATE_NAME"), env);
@@ -68,7 +70,7 @@ impl ServiceProvider for BouncerServiceProvider {
     fn register(&self, app: &mut Registrar) {
         set_tables(app.config().section::<BouncerConfig>().tables());
 
-        app.migrations().add(::laravel::db::migrations!("database/migrations"));
+        app.migrations().add(migrations());
 
         app.singleton(async |app| Ok(bouncer_from(app.config().section::<BouncerConfig>())));
 
