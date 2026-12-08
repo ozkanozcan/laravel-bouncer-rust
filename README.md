@@ -5,7 +5,7 @@
 Roles and abilities for [Laravel Rust](https://laravel.com/rust). **Laravel Rust counterpart of
 [`silber/bouncer`](https://github.com/JosephSilber/bouncer)**, by Joseph Silber and contributors. A community package, not an official Laravel package.
 
-> **Beta notice.** Laravel Rust (`laravel-rust` 0.2.x) is pre-1.0 and its API may change. All framework code lives in the
+> **Beta notice.** Laravel Rust (`laravel-rust` 0.3.x) is pre-1.0 and its API may change. All framework code lives in the
 > `integration` module behind the `laravel` feature. The core (fluent API, clipboard, gate, scopes, constraints) does not
 > depend on the framework.
 
